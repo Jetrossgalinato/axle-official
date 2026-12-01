@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Sans } from "next/font/google";
 import NavPill from "./components/NavPill";
 import "./globals.css";
-
-//update contents
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,6 +10,11 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const instrumentSans = Instrument_Sans({
+  variable: "--font-instrument-sans",
   subsets: ["latin"],
 });
 
@@ -24,9 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSans.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#181A18] text-zinc-100">
+      <body className="flex min-h-full flex-col bg-[#181A18] font-sans text-zinc-100">
         <NavPill />
         {children}
       </body>
