@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
 
 interface HeroSectionProps {
@@ -32,7 +33,7 @@ export default function HeroSection({
 
   return (
     <section
-      className={`relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-6 ${className}`}
+      className={`relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden px-6 pt-24 pb-16 ${className}`}
       style={{ background: GRADIENT }}
     >
       <div
@@ -48,25 +49,40 @@ export default function HeroSection({
       />
 
       <div
-        className={`relative z-10 flex w-full max-w-4xl flex-col items-center gap-8 rounded-3xl border border-white/10 bg-white/5 px-8 py-16 text-center shadow-md backdrop-blur-xl sm:px-16 sm:py-20 ${
+        className={`relative z-10 w-full max-w-4xl ${
           entered ? "hero-card-enter" : "opacity-0 translate-y-3"
         }`}
       >
-        <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-neutral-50 sm:text-5xl md:text-6xl">
-          Jetross Galinato
-        </h1>
+        <div className="pointer-events-none absolute top-0 left-1/2 z-20 w-[min(58%,16rem)] -translate-x-1/2 -translate-y-[18%] sm:left-8 sm:w-56 sm:translate-x-0 sm:-translate-y-[22%] md:w-64 lg:w-72">
+          <Image
+            src="/profile.png"
+            alt="Portrait of Jetross Galinato"
+            width={896}
+            height={1200}
+            priority
+            className="h-auto w-full select-none"
+          />
+        </div>
 
-        <p className="max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg">
-          Software engineer crafting reliable products with clean design and
-          careful detail.
-        </p>
+        <div className="relative z-10 flex min-h-[22rem] flex-col items-center rounded-3xl border border-white/10 bg-white/5 px-8 pt-48 pb-12 text-center shadow-md backdrop-blur-xl sm:min-h-[20rem] sm:flex-row sm:items-center sm:justify-end sm:px-12 sm:pt-16 sm:pb-16 sm:text-left md:min-h-[22rem] md:px-16">
+          <div className="flex w-full max-w-md flex-col items-center gap-6 sm:items-start sm:pl-[42%] md:pl-[40%]">
+            <h1 className="text-4xl font-semibold tracking-tight text-neutral-50 sm:text-5xl md:text-6xl">
+              Jetross Galinato
+            </h1>
 
-        <a
-          href="#about"
-          className="mt-2 inline-flex h-11 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-white transition-colors duration-300 ease-out hover:bg-accent/90"
-        >
-          View work
-        </a>
+            <p className="text-base leading-relaxed text-neutral-400 sm:text-lg">
+              Software engineer crafting reliable products with clean design and
+              careful detail.
+            </p>
+
+            <a
+              href="#about"
+              className="mt-1 inline-flex h-11 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-white transition-colors duration-300 ease-out hover:bg-accent/90"
+            >
+              View work
+            </a>
+          </div>
+        </div>
       </div>
 
       {children}
