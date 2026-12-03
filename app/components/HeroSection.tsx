@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useEffect, useState, type ReactNode } from "react";
 
 interface HeroSectionProps {
   children?: ReactNode;
@@ -18,6 +20,16 @@ export default function HeroSection({
   children,
   className = "",
 }: HeroSectionProps) {
+  const [entered, setEntered] = useState(false);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      setEntered(true);
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <section
       className={`relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-6 ${className}`}
@@ -35,7 +47,11 @@ export default function HeroSection({
         style={{ background: BOTTOM_FADE }}
       />
 
-      <div className="hero-card-enter relative z-10 flex w-full max-w-4xl flex-col items-center gap-8 rounded-3xl border border-white/10 bg-white/5 px-8 py-16 text-center shadow-md backdrop-blur-xl sm:px-16 sm:py-20">
+      <div
+        className={`relative z-10 flex w-full max-w-4xl flex-col items-center gap-8 rounded-3xl border border-white/10 bg-white/5 px-8 py-16 text-center shadow-md backdrop-blur-xl sm:px-16 sm:py-20 ${
+          entered ? "hero-card-enter" : "opacity-0 translate-y-3"
+        }`}
+      >
         <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-neutral-50 sm:text-5xl md:text-6xl">
           Jetross Galinato
         </h1>
