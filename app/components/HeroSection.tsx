@@ -1,4 +1,3 @@
-// this is the hero section, this needs to be adjusted
 import type { ReactNode } from "react";
 
 interface HeroSectionProps {
@@ -6,12 +5,9 @@ interface HeroSectionProps {
   className?: string;
 }
 
-// Added intermediate stops using smooth interpolation (ease-in-out curve)
 const GRADIENT =
   "radial-gradient(120% 100% at 50% 15%, #303030 0%, #292a29 25%, #212221 50%, #1c1d1c 75%, #181A18 100%)";
 
-// Bottom fade into the AboutSection background (#181A18).
-// Eased alpha stops so there is no visible band or seam at the section edge.
 const BOTTOM_FADE =
   "linear-gradient(to bottom, rgba(24,26,24,0) 0%, rgba(24,26,24,0.02) 12%, rgba(24,26,24,0.08) 25%, rgba(24,26,24,0.2) 38%, rgba(24,26,24,0.38) 50%, rgba(24,26,24,0.6) 63%, rgba(24,26,24,0.8) 76%, rgba(24,26,24,0.94) 88%, #181A18 100%)";
 
@@ -24,7 +20,7 @@ export default function HeroSection({
 }: HeroSectionProps) {
   return (
     <section
-      className={`relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-hidden ${className}`}
+      className={`relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-6 ${className}`}
       style={{ background: GRADIENT }}
     >
       <div
@@ -33,12 +29,29 @@ export default function HeroSection({
         style={{ backgroundImage: NOISE_URL, backgroundSize: "200px 200px" }}
       />
 
-      {/* Fades the gradient and the noise into the AboutSection background */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[45%]"
         style={{ background: BOTTOM_FADE }}
       />
+
+      <div className="hero-card-enter relative z-10 flex w-full max-w-4xl flex-col items-center gap-8 rounded-3xl border border-white/10 bg-white/5 px-8 py-16 text-center shadow-md backdrop-blur-xl sm:px-16 sm:py-20">
+        <h1 className="max-w-2xl text-4xl font-semibold tracking-tight text-neutral-50 sm:text-5xl md:text-6xl">
+          Jetross Galinato
+        </h1>
+
+        <p className="max-w-xl text-base leading-relaxed text-neutral-400 sm:text-lg">
+          Software engineer crafting reliable products with clean design and
+          careful detail.
+        </p>
+
+        <a
+          href="#about"
+          className="mt-2 inline-flex h-11 items-center justify-center rounded-full bg-white px-7 text-sm font-medium text-zinc-900 transition-colors duration-300 ease-out hover:bg-neutral-200"
+        >
+          View work
+        </a>
+      </div>
 
       {children}
     </section>
