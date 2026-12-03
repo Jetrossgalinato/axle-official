@@ -47,7 +47,7 @@ export default function HeroSection({
 
         <a
           href="#about"
-          className="mt-2 inline-flex h-11 items-center justify-center rounded-full bg-white px-7 text-sm font-medium text-zinc-900 transition-colors duration-300 ease-out hover:bg-neutral-200"
+          className="mt-2 inline-flex h-11 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-white transition-colors duration-300 ease-out hover:bg-accent/90"
         >
           View work
         </a>
