@@ -4,8 +4,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { useNav, type NavOption } from "./NavContext";
 
 const OPTIONS: { id: NavOption; label: string }[] = [
-  { id: "work", label: "Work" },
   { id: "info", label: "Info" },
+  { id: "work", label: "Work" },
 ];
 
 const GLIDE = "duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
