@@ -18,7 +18,13 @@ const NOISE_SVG = `<svg xmlns='http://www.w3.org/2000/svg' width='200' height='2
 const NOISE_URL = `url("data:image/svg+xml,${encodeURIComponent(NOISE_SVG)}")`;
 
 const PORTRAIT_MASK =
-  "linear-gradient(to bottom, #000 0%, #000 52%, rgba(0,0,0,0.85) 68%, rgba(0,0,0,0.35) 84%, transparent 100%)";
+  "linear-gradient(to bottom, #000 0%, #000 48%, rgba(0,0,0,0.75) 70%, rgba(0,0,0,0.25) 88%, transparent 100%)";
+
+const TITLEBAR_HORIZONTAL =
+  "linear-gradient(90deg, #4f5558 0%, #646b6f 16%, #7D8488 38%, #9aa1a5 50%, #7D8488 62%, #646b6f 84%, #4f5558 100%)";
+
+const TITLEBAR_VERTICAL =
+  "linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.1) 28%, rgba(0,0,0,0.06) 62%, rgba(0,0,0,0.22) 100%)";
 
 export default function HeroSection({
   children,
@@ -57,7 +63,7 @@ export default function HeroSection({
         }`}
       >
         <div
-          className="pointer-events-none absolute top-0 left-1/2 z-20 w-[min(72%,20rem)] -translate-x-1/2 -translate-y-[26%] sm:left-6 sm:w-72 sm:translate-x-0 sm:-translate-y-[24%] md:left-10 md:w-80 lg:w-[22rem]"
+          className="pointer-events-none absolute top-10 left-1/2 z-20 w-[min(70%,19rem)] -translate-x-1/2 -translate-y-[42%] sm:left-8 sm:w-72 sm:translate-x-0 sm:-translate-y-[38%] md:left-12 md:w-[19.5rem] lg:w-[21rem]"
           style={{
             maskImage: PORTRAIT_MASK,
             WebkitMaskImage: PORTRAIT_MASK,
@@ -65,6 +71,7 @@ export default function HeroSection({
             WebkitMaskSize: "100% 100%",
             maskRepeat: "no-repeat",
             WebkitMaskRepeat: "no-repeat",
+            filter: "drop-shadow(0 18px 28px rgba(0,0,0,0.45))",
           }}
         >
           <Image
@@ -77,37 +84,50 @@ export default function HeroSection({
           />
         </div>
 
-        <div className="relative z-10 flex min-h-[24rem] flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-md backdrop-blur-xl sm:min-h-[26rem] md:min-h-[28rem]">
-          <div
-            aria-hidden
-            className="flex h-11 shrink-0 items-center border-b border-white/10 px-4"
-          >
-            <div className="flex items-center gap-2">
-              <span className="size-3 rounded-full bg-[#FF5F56]" />
-              <span className="size-3 rounded-full bg-[#FFBD2E]" />
-              <span className="size-3 rounded-full bg-[#27C93F]" />
+        <div className="relative z-10 rounded-[1.35rem] bg-gradient-to-b from-[#d9d9d9] via-[#8f8f8f] to-[#5f5f5f] p-px shadow-[0_24px_60px_rgba(0,0,0,0.55),0_0_0_1px_rgba(255,255,255,0.08)]">
+          <div className="flex min-h-[24rem] flex-col overflow-hidden rounded-[1.3rem] bg-[#181A18] sm:min-h-[26rem] md:min-h-[28rem]">
+            <div
+              aria-hidden
+              className="relative flex h-[2.65rem] shrink-0 items-center px-3.5"
+              style={{
+                backgroundImage: `${TITLEBAR_VERTICAL}, ${TITLEBAR_HORIZONTAL}`,
+              }}
+            >
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-white/70" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-black/35" />
+
+              <div className="relative z-10 flex items-center gap-[7px]">
+                <span className="size-[12px] rounded-full bg-[#FF5F56] ring-1 ring-black/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-1px_0_rgba(0,0,0,0.25)]" />
+                <span className="size-[12px] rounded-full bg-[#FFBD2E] ring-1 ring-black/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-1px_0_rgba(0,0,0,0.25)]" />
+                <span className="size-[12px] rounded-full bg-[#27C93F] ring-1 ring-black/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-1px_0_rgba(0,0,0,0.25)]" />
+              </div>
             </div>
-          </div>
 
-          <div className="grid flex-1 grid-cols-1 items-center px-8 pt-44 pb-14 sm:grid-cols-[0.95fr_1.05fr] sm:px-10 sm:pt-12 sm:pb-16 md:px-14">
-            <div className="hidden sm:block" aria-hidden />
+            <div className="relative grid flex-1 grid-cols-1 items-center px-8 pt-44 pb-14 sm:grid-cols-[0.9fr_1.1fr] sm:px-10 sm:pt-10 sm:pb-14 md:px-14">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-black/40 to-transparent"
+              />
 
-            <div className="mx-auto flex w-full max-w-md flex-col items-center gap-6 text-center sm:mx-0 sm:max-w-lg sm:items-start sm:justify-center sm:text-left">
-              <h1 className="text-4xl font-semibold tracking-tight text-neutral-50 sm:text-5xl md:text-6xl">
-                Jetross Galinato
-              </h1>
+              <div className="hidden sm:block" aria-hidden />
 
-              <p className="text-base leading-relaxed text-neutral-400 sm:text-lg">
-                Software engineer crafting reliable products with clean design
-                and careful detail.
-              </p>
+              <div className="relative mx-auto flex w-full max-w-md flex-col items-center gap-5 text-center sm:mx-0 sm:max-w-lg sm:items-start sm:justify-center sm:gap-6 sm:text-left">
+                <h1 className="text-4xl font-semibold tracking-tight text-neutral-50 sm:text-5xl md:text-[3.25rem] md:leading-[1.05]">
+                  Jetross Galinato
+                </h1>
 
-              <a
-                href="#about"
-                className="mt-1 inline-flex h-11 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-white transition-colors duration-300 ease-out hover:bg-accent/90"
-              >
-                View work
-              </a>
+                <p className="max-w-md text-base leading-relaxed text-neutral-400 sm:text-lg">
+                  Software engineer crafting reliable products with clean design
+                  and careful detail.
+                </p>
+
+                <a
+                  href="#about"
+                  className="mt-1 inline-flex h-11 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-white transition-colors duration-300 ease-out hover:bg-accent/90"
+                >
+                  View work
+                </a>
+              </div>
             </div>
           </div>
         </div>
