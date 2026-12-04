@@ -77,25 +77,38 @@ export default function HeroSection({
           />
         </div>
 
-        <div className="relative z-10 grid min-h-[24rem] grid-cols-1 items-center rounded-3xl border border-white/10 bg-white/5 px-8 pt-52 pb-14 shadow-md backdrop-blur-xl sm:min-h-[26rem] sm:grid-cols-[0.95fr_1.05fr] sm:px-10 sm:pt-16 sm:pb-16 md:min-h-[28rem] md:px-14">
-          <div className="hidden sm:block" aria-hidden />
+        <div className="relative z-10 flex min-h-[24rem] flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-md backdrop-blur-xl sm:min-h-[26rem] md:min-h-[28rem]">
+          <div
+            aria-hidden
+            className="flex h-11 shrink-0 items-center border-b border-white/10 px-4"
+          >
+            <div className="flex items-center gap-2">
+              <span className="size-3 rounded-full bg-[#FF5F56]" />
+              <span className="size-3 rounded-full bg-[#FFBD2E]" />
+              <span className="size-3 rounded-full bg-[#27C93F]" />
+            </div>
+          </div>
 
-          <div className="mx-auto flex w-full max-w-md flex-col items-center gap-6 text-center sm:mx-0 sm:max-w-lg sm:items-start sm:justify-center sm:text-left">
-            <h1 className="text-4xl font-semibold tracking-tight text-neutral-50 sm:text-5xl md:text-6xl">
-              Jetross Galinato
-            </h1>
+          <div className="grid flex-1 grid-cols-1 items-center px-8 pt-44 pb-14 sm:grid-cols-[0.95fr_1.05fr] sm:px-10 sm:pt-12 sm:pb-16 md:px-14">
+            <div className="hidden sm:block" aria-hidden />
 
-            <p className="text-base leading-relaxed text-neutral-400 sm:text-lg">
-              Software engineer crafting reliable products with clean design and
-              careful detail.
-            </p>
+            <div className="mx-auto flex w-full max-w-md flex-col items-center gap-6 text-center sm:mx-0 sm:max-w-lg sm:items-start sm:justify-center sm:text-left">
+              <h1 className="text-4xl font-semibold tracking-tight text-neutral-50 sm:text-5xl md:text-6xl">
+                Jetross Galinato
+              </h1>
 
-            <a
-              href="#about"
-              className="mt-1 inline-flex h-11 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-white transition-colors duration-300 ease-out hover:bg-accent/90"
-            >
-              View work
-            </a>
+              <p className="text-base leading-relaxed text-neutral-400 sm:text-lg">
+                Software engineer crafting reliable products with clean design
+                and careful detail.
+              </p>
+
+              <a
+                href="#about"
+                className="mt-1 inline-flex h-11 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-white transition-colors duration-300 ease-out hover:bg-accent/90"
+              >
+                View work
+              </a>
+            </div>
           </div>
         </div>
       </div>
