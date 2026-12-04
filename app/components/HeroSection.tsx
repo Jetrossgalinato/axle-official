@@ -17,6 +17,9 @@ const BOTTOM_FADE =
 const NOISE_SVG = `<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`;
 const NOISE_URL = `url("data:image/svg+xml,${encodeURIComponent(NOISE_SVG)}")`;
 
+const PORTRAIT_MASK =
+  "linear-gradient(to bottom, #000 0%, #000 52%, rgba(0,0,0,0.85) 68%, rgba(0,0,0,0.35) 84%, transparent 100%)";
+
 export default function HeroSection({
   children,
   className = "",
@@ -33,7 +36,7 @@ export default function HeroSection({
 
   return (
     <section
-      className={`relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden px-6 pt-24 pb-16 ${className}`}
+      className={`relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden px-6 pt-32 pb-20 ${className}`}
       style={{ background: GRADIENT }}
     >
       <div
@@ -49,11 +52,21 @@ export default function HeroSection({
       />
 
       <div
-        className={`relative z-10 w-full max-w-4xl ${
+        className={`relative z-10 w-full max-w-5xl ${
           entered ? "hero-card-enter" : "opacity-0 translate-y-3"
         }`}
       >
-        <div className="pointer-events-none absolute top-0 left-1/2 z-20 w-[min(58%,16rem)] -translate-x-1/2 -translate-y-[18%] sm:left-8 sm:w-56 sm:translate-x-0 sm:-translate-y-[22%] md:w-64 lg:w-72">
+        <div
+          className="pointer-events-none absolute top-0 left-1/2 z-20 w-[min(72%,20rem)] -translate-x-1/2 -translate-y-[26%] sm:left-6 sm:w-72 sm:translate-x-0 sm:-translate-y-[24%] md:left-10 md:w-80 lg:w-[22rem]"
+          style={{
+            maskImage: PORTRAIT_MASK,
+            WebkitMaskImage: PORTRAIT_MASK,
+            maskSize: "100% 100%",
+            WebkitMaskSize: "100% 100%",
+            maskRepeat: "no-repeat",
+            WebkitMaskRepeat: "no-repeat",
+          }}
+        >
           <Image
             src="/profile.png"
             alt="Portrait of Jetross Galinato"
@@ -64,8 +77,10 @@ export default function HeroSection({
           />
         </div>
 
-        <div className="relative z-10 flex min-h-[22rem] flex-col items-center rounded-3xl border border-white/10 bg-white/5 px-8 pt-48 pb-12 text-center shadow-md backdrop-blur-xl sm:min-h-[20rem] sm:flex-row sm:items-center sm:justify-end sm:px-12 sm:pt-16 sm:pb-16 sm:text-left md:min-h-[22rem] md:px-16">
-          <div className="flex w-full max-w-md flex-col items-center gap-6 sm:items-start sm:pl-[42%] md:pl-[40%]">
+        <div className="relative z-10 grid min-h-[24rem] grid-cols-1 items-center rounded-3xl border border-white/10 bg-white/5 px-8 pt-52 pb-14 shadow-md backdrop-blur-xl sm:min-h-[26rem] sm:grid-cols-[0.95fr_1.05fr] sm:px-10 sm:pt-16 sm:pb-16 md:min-h-[28rem] md:px-14">
+          <div className="hidden sm:block" aria-hidden />
+
+          <div className="mx-auto flex w-full max-w-md flex-col items-center gap-6 text-center sm:mx-0 sm:max-w-lg sm:items-start sm:justify-center sm:text-left">
             <h1 className="text-4xl font-semibold tracking-tight text-neutral-50 sm:text-5xl md:text-6xl">
               Jetross Galinato
             </h1>
