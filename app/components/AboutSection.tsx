@@ -25,7 +25,7 @@ export default function AboutSection({
     >
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-16">
         <div className="flex flex-col gap-6">
-          <span className="text-sm font-medium uppercase tracking-[0.2em] text-neutral-500">
+          <span className="text-sm font-medium uppercase tracking-[0.2em] text-accent">
             About
           </span>
           <h2 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-neutral-100 sm:text-5xl">
@@ -45,7 +45,7 @@ export default function AboutSection({
               key={stat.label}
               className="flex flex-col gap-2 bg-[#181A18] p-8"
             >
-              <span className="text-4xl font-semibold text-neutral-100">
+              <span className="text-4xl font-semibold text-accent">
                 {stat.value}
               </span>
               <span className="text-sm text-neutral-500">{stat.label}</span>

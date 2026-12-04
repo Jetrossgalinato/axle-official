@@ -1,11 +1,9 @@
-import HeroSection from "./components/HeroSection";
-import AboutSection from "./components/AboutSection";
+import TabContent from "./components/TabContent";
 
 export default function Home() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center">
-      <HeroSection />
-      <AboutSection />
+      <TabContent />
     </main>
   );
 }
