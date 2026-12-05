@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "@phosphor-icons/react";
 import { useState } from "react";
 import { useNav } from "./NavContext";
 
@@ -41,14 +42,14 @@ export default function SideNav() {
                       : "text-neutral-500 hover:text-neutral-300"
                   }`}
                 >
-                  <span
+                  <ArrowRight
                     aria-hidden
-                    className={`w-3 text-accent transition-opacity duration-200 ${
+                    weight="regular"
+                    size={14}
+                    className={`shrink-0 text-accent transition-opacity duration-200 ${
                       isActive ? "opacity-100" : "opacity-0"
                     }`}
-                  >
-                    &gt;
-                  </span>
+                  />
                   <span
                     className={`border-b pb-0.5 transition-colors duration-200 ${
                       isActive
