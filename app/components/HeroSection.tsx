@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -7,6 +8,12 @@ interface HeroSectionProps {
   children?: ReactNode;
   className?: string;
 }
+
+const CONTACT_LINKS = [
+  { label: "github", href: "https://github.com/jetrossneri" },
+  { label: "linkedin", href: "https://www.linkedin.com/in/jetrossneri" },
+  { label: "instagram", href: "https://www.instagram.com/jetrossneri" },
+] as const;
 
 const GRADIENT =
   "radial-gradient(120% 100% at 50% 15%, #303030 0%, #292a29 25%, #212221 50%, #1c1d1c 75%, #181A18 100%)";
@@ -108,12 +115,26 @@ export default function HeroSection({
                     design and careful detail.
                   </p>
 
-                  <a
-                    href="#about"
-                    className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-background transition-colors duration-300 ease-out hover:bg-accent/90"
-                  >
-                    View work
-                  </a>
+                  <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:justify-start">
+                    {CONTACT_LINKS.map((link) => (
+                      <li key={link.label}>
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-sm tracking-wide text-neutral-300 transition-colors duration-200 hover:text-neutral-50"
+                        >
+                          {link.label}
+                          <ArrowUpRight
+                            aria-hidden
+                            weight="regular"
+                            size={14}
+                            className="text-accent"
+                          />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </div>
