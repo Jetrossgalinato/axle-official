@@ -110,7 +110,7 @@ export default function HeroSection({
 
                   <a
                     href="#about"
-                    className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-white transition-colors duration-300 ease-out hover:bg-accent/90"
+                    className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-background transition-colors duration-300 ease-out hover:bg-accent/90"
                   >
                     View work
                   </a>
