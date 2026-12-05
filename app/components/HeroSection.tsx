@@ -95,22 +95,22 @@ export default function HeroSection({
                 </div>
               </div>
 
-              <div className="relative grid flex-1 grid-cols-1 items-center px-8 pt-40 pb-12 sm:grid-cols-[0.95fr_1.05fr] sm:gap-6 sm:px-8 sm:pt-8 sm:pb-12 md:px-10">
+              <div className="relative grid flex-1 grid-cols-1 items-center px-8 pt-40 pb-12 sm:grid-cols-[0.95fr_1.05fr] sm:px-8 sm:pt-6 sm:pb-10 md:px-10">
                 <div className="hidden sm:block" aria-hidden />
 
-                <div className="relative flex w-full flex-col items-center gap-5 text-center sm:items-start sm:justify-center sm:gap-5 sm:pr-4 sm:text-left">
-                  <h1 className="text-[2rem] font-semibold tracking-tight text-neutral-50 sm:text-4xl md:text-5xl md:leading-[1.08]">
-                    Jetross Galinato
+                <div className="relative mx-auto flex w-full max-w-md flex-col items-center justify-center text-center sm:mx-0 sm:items-start sm:text-left">
+                  <h1 className="text-[2rem] font-semibold tracking-tight text-neutral-50 sm:text-4xl md:text-[2.75rem] md:leading-[1.1]">
+                    Jetross Axle Galinato
                   </h1>
 
-                  <p className="max-w-sm text-[0.95rem] leading-relaxed text-neutral-400 sm:max-w-md sm:text-base">
+                  <p className="mt-4 max-w-md text-base leading-relaxed text-neutral-400">
                     Software engineer crafting reliable products with clean
                     design and careful detail.
                   </p>
 
                   <a
                     href="#about"
-                    className="mt-1 inline-flex h-10 items-center justify-center rounded-full bg-accent px-6 text-sm font-medium text-white transition-colors duration-300 ease-out hover:bg-accent/90"
+                    className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-white transition-colors duration-300 ease-out hover:bg-accent/90"
                   >
                     View work
                   </a>
