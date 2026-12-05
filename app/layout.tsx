@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Sans } from "next/font/google";
-import { NavProvider } from "./components/NavContext";
-import NavPill from "./components/NavPill";
 import SideNav from "./components/SideNav";
 import "./globals.css";
 
@@ -32,13 +30,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[#181A18] font-sans text-zinc-100">
-        <NavProvider>
-          <SideNav />
-          <NavPill />
-          <div className="flex min-h-full flex-1 flex-col md:pl-44">
-            {children}
-          </div>
-        </NavProvider>
+        <SideNav />
+        <div className="flex min-h-full flex-1 flex-col md:pl-44">
+          {children}
+        </div>
       </body>
     </html>
   );

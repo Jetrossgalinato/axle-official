@@ -2,7 +2,6 @@
 
 import { ArrowRight } from "@phosphor-icons/react";
 import { useState } from "react";
-import { useNav } from "./NavContext";
 
 const LINKS = [
   { id: "projects", label: "Projects", href: "#projects" },
@@ -14,12 +13,7 @@ const LINKS = [
 type LinkId = (typeof LINKS)[number]["id"];
 
 export default function SideNav() {
-  const { active: tab } = useNav();
   const [active, setActive] = useState<LinkId>("projects");
-
-  if (tab !== "info") {
-    return null;
-  }
 
   return (
     <aside

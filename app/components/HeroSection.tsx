@@ -52,7 +52,7 @@ export default function HeroSection({
 
   return (
     <section
-      className={`relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden px-6 pt-28 pb-16 ${className}`}
+      className={`relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden px-6 pt-16 pb-16 ${className}`}
       style={{ background: GRADIENT }}
     >
       <div
