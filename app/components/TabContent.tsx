@@ -1,24 +1,16 @@
-"use client";
-
 import AboutSection from "./AboutSection";
 import HeroSection from "./HeroSection";
-import { useNav } from "./NavContext";
+import SectionPlaceholder from "./SectionPlaceholder";
 
 export default function TabContent() {
-  const { active } = useNav();
-
-  if (active === "info") {
-    return (
-      <>
-        <HeroSection />
-        <AboutSection />
-      </>
-    );
-  }
-
   return (
-    <section className="flex min-h-screen w-full flex-col items-center justify-center px-6">
-      <p className="text-sm text-neutral-500">Work</p>
-    </section>
+    <>
+      <HeroSection />
+      <AboutSection />
+      <SectionPlaceholder id="projects" title="Projects" />
+      <SectionPlaceholder id="experience" title="Experience" />
+      <SectionPlaceholder id="stack" title="Stack" />
+      <SectionPlaceholder id="certifications" title="Certifications" />
+    </>
   );
 }

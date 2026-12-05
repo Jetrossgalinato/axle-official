@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight } from "@phosphor-icons/react";
 import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -7,6 +8,12 @@ interface HeroSectionProps {
   children?: ReactNode;
   className?: string;
 }
+
+const CONTACT_LINKS = [
+  { label: "github", href: "https://github.com/jetrossneri" },
+  { label: "linkedin", href: "https://www.linkedin.com/in/jetrossneri" },
+  { label: "instagram", href: "https://www.instagram.com/jetrossneri" },
+] as const;
 
 const GRADIENT =
   "radial-gradient(120% 100% at 50% 15%, #303030 0%, #292a29 25%, #212221 50%, #1c1d1c 75%, #181A18 100%)";
@@ -45,7 +52,7 @@ export default function HeroSection({
 
   return (
     <section
-      className={`relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden px-6 pt-28 pb-16 ${className}`}
+      className={`relative isolate flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden px-6 pt-16 pb-16 ${className}`}
       style={{ background: GRADIENT }}
     >
       <div
@@ -100,7 +107,7 @@ export default function HeroSection({
 
                 <div className="relative mx-auto flex w-full max-w-md flex-col items-center justify-center text-center sm:mx-0 sm:items-start sm:text-left">
                   <h1 className="text-[2rem] font-semibold tracking-tight text-neutral-50 sm:text-4xl md:text-[2.75rem] md:leading-[1.1]">
-                    Jetross Axle Galinato
+                    Jetross Galinato
                   </h1>
 
                   <p className="mt-4 max-w-md text-base leading-relaxed text-neutral-400">
@@ -108,12 +115,28 @@ export default function HeroSection({
                     design and careful detail.
                   </p>
 
-                  <a
-                    href="#about"
-                    className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-accent px-7 text-sm font-medium text-white transition-colors duration-300 ease-out hover:bg-accent/90"
-                  >
-                    View work
-                  </a>
+                  <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:justify-start">
+                    {CONTACT_LINKS.map((link) => (
+                      <li key={link.label}>
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group inline-flex items-center gap-1 text-sm tracking-wide text-neutral-300 transition-colors duration-200 hover:text-neutral-50 focus-visible:text-neutral-50"
+                        >
+                          <span className="relative inline-block pb-0.5 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 after:ease-out after:content-[''] group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100">
+                            {link.label}
+                          </span>
+                          <ArrowUpRight
+                            aria-hidden
+                            weight="regular"
+                            size={14}
+                            className="text-accent"
+                          />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </div>
