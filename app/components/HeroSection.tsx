@@ -122,9 +122,11 @@ export default function HeroSection({
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-sm tracking-wide text-neutral-300 transition-colors duration-200 hover:text-neutral-50"
+                          className="group inline-flex items-center gap-1 text-sm tracking-wide text-neutral-300 transition-colors duration-200 hover:text-neutral-50 focus-visible:text-neutral-50"
                         >
-                          {link.label}
+                          <span className="relative inline-block pb-0.5 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 after:ease-out after:content-[''] group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100">
+                            {link.label}
+                          </span>
                           <ArrowUpRight
                             aria-hidden
                             weight="regular"
