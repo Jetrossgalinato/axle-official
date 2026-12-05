@@ -100,7 +100,7 @@ export default function HeroSection({
 
                 <div className="relative mx-auto flex w-full max-w-md flex-col items-center justify-center text-center sm:mx-0 sm:items-start sm:text-left">
                   <h1 className="text-[2rem] font-semibold tracking-tight text-neutral-50 sm:text-4xl md:text-[2.75rem] md:leading-[1.1]">
-                    Jetross Axle Galinato
+                    Jetross Galinato
                   </h1>
 
                   <p className="mt-4 max-w-md text-base leading-relaxed text-neutral-400">

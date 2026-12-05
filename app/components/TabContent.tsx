@@ -2,6 +2,7 @@
 
 import AboutSection from "./AboutSection";
 import HeroSection from "./HeroSection";
+import SectionPlaceholder from "./SectionPlaceholder";
 import { useNav } from "./NavContext";
 
 export default function TabContent() {
@@ -12,6 +13,10 @@ export default function TabContent() {
       <>
         <HeroSection />
         <AboutSection />
+        <SectionPlaceholder id="projects" title="Projects" />
+        <SectionPlaceholder id="experience" title="Experience" />
+        <SectionPlaceholder id="stack" title="Stack" />
+        <SectionPlaceholder id="certifications" title="Certifications" />
       </>
     );
   }
